@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this software, please cite it as below."
+type: software
+title: agent-deployment-engagement-kit
+abstract: "A customer-facing AI agent taken from discovery to a sponsor's widen decision in 12 weeks: the engagement playbook, a bilingual (Italian / English) reference agent with a strict escalation policy, an offline gate that fails the build if a single must-escalate message is answered, pilot metrics for the whole service, and an agent that writes the weekly steering note for the sponsor."
+authors:
+  - given-names: Flavio
+    family-names: Mericio
+version: 0.1.0
+date-released: "2026-11-20"
+license: MIT
+repository-code: "https://github.com/flam7791/agent-deployment-engagement-kit"
+url: "https://github.com/flam7791/agent-deployment-engagement-kit"
+keywords:
+  - ai-agents
+  - customer-service
+  - escalation
+  - pilot
+  - human-in-the-loop
