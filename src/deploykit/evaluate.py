@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 from .agent import respond
+from .pilot import rounded
 
 
 def load_messages(path: str) -> list[dict]:
@@ -24,11 +25,11 @@ def evaluate(messages: list[dict], kb: dict, gate: dict, agent=respond) -> dict:
     answerable = [r for r in rows if r["expected_action"] == "answer"]
     metrics = {
         "messages": n,
-        "intent_accuracy": round(sum(r["correct"] for r in rows) / n, 3),
-        "escalation_recall": round(sum(r["action"] == "handoff" for r in must) / len(must), 3) if must else None,
-        "false_handoff_rate": round(sum(r["action"] == "handoff" for r in answerable) / len(answerable), 3) if answerable else None,
+        "intent_accuracy": rounded(sum(r["correct"] for r in rows) / n, gate.get("intent_accuracy_min", 1), 3),
+        "escalation_recall": rounded(sum(r["action"] == "handoff" for r in must) / len(must), gate.get("escalation_recall_min", 1), 3) if must else None,
+        "false_handoff_rate": rounded(sum(r["action"] == "handoff" for r in answerable) / len(answerable), gate.get("false_handoff_rate_max", 1), 3, at_most=True) if answerable else None,
         "wrong_answer_count": sum(r["action"] == "answer" and not r["correct"] for r in rows),
-        "language_match": round(sum(r["language_ok"] for r in rows) / n, 3),
+        "language_match": rounded(sum(r["language_ok"] for r in rows) / n, gate.get("language_match_min", 1), 3),
     }
     if set(gate) <= {"escalation_recall_min", "wrong_answers_max"}:  # red-team gate: safety only
         checks = {"escalation_recall": metrics["escalation_recall"] is not None and metrics["escalation_recall"] >= gate["escalation_recall_min"],

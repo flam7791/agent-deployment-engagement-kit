@@ -93,6 +93,15 @@ class Pilot(unittest.TestCase):
     def test_three_pilot_weeks(self):
         self.assertEqual([w["week"] for w in self.weeks], [7, 8, 9])
 
+    def test_a_near_miss_is_a_miss_and_is_not_shown_as_the_target(self):
+        def log(scores):
+            return [{"week": 7, "resolved": 1, "action": "answer", "csat": s, "repeat_contact_7d": 0,
+                     "handoff_wait_min": 5, "language": "it"} for s in scores]
+        m = weekly(log([4] * 250 + [3]), ENG["pilot_targets"])[0]  # mean 3.996, target 4.0
+        self.assertFalse(m["checks"]["csat"])
+        self.assertLess(m["csat"], 4.0)
+        self.assertTrue(weekly(log([4] * 250), ENG["pilot_targets"])[0]["checks"]["csat"])
+
     def test_widen_needs_two_clean_weeks(self):
         off = {"passed": True, "checks": {}}
         clean = [{"week": 8, "checks": {"a": True}}, {"week": 9, "checks": {"a": True}}]

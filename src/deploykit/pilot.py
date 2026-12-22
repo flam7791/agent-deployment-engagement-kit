@@ -18,6 +18,21 @@ PROFILE = {
 }
 
 
+def rounded(value: float, limit: float, digits: int = 0, at_most: bool = False):
+    """Round for display without turning a miss into a pass: against a minimum of 80, 79.6 is shown
+    as 79, not 80. Set at_most for a limit that must not be exceeded (24.4 against 24 is shown as
+    25). Equality within floating-point noise counts as equal."""
+    shown = round(value, digits) if digits else round(value)
+    if abs(value - limit) < 1e-9:
+        return round(limit, digits) if digits else round(limit)
+    step = 10 ** -digits if digits else 1
+    if not at_most and value < limit <= shown:
+        shown -= step
+    elif at_most and value > limit >= shown:
+        shown += step
+    return round(shown, digits) if digits else shown
+
+
 def generate(path: str, seed: int = 9) -> None:
     rng = random.Random(seed)
     rows, cid = [], 0
@@ -53,11 +68,11 @@ def weekly(rows: list[dict], targets: dict) -> list[dict]:
         rated = [int(r["csat"]) for r in w if r["csat"]]
         waits = [int(r["handoff_wait_min"]) for r in w if r["handoff_wait_min"] != ""]
         m = {"week": wk, "conversations": n,
-             "containment": round(sum(int(r["resolved"]) for r in w) / n, 3),
+             "containment": rounded(sum(int(r["resolved"]) for r in w) / n, targets["containment_min"], 3),
              "handoff_rate": round(sum(r["action"] == "handoff" for r in w) / n, 3),
-             "csat": round(sum(rated) / len(rated), 2) if rated else None, "csat_responses": len(rated),
-             "repeat_contact": round(sum(int(r["repeat_contact_7d"]) for r in w) / n, 3),
-             "handoff_wait_median_min": round(median(waits), 1) if waits else None,
+             "csat": rounded(sum(rated) / len(rated), targets["csat_min"], 2) if rated else None, "csat_responses": len(rated),
+             "repeat_contact": rounded(sum(int(r["repeat_contact_7d"]) for r in w) / n, targets["repeat_contact_max"], 3, at_most=True),
+             "handoff_wait_median_min": rounded(median(waits), targets["handoff_wait_median_min_max"], 1, at_most=True) if waits else None,
              "italian_share": round(sum(r["language"] == "it" for r in w) / n, 3)}
         m["checks"] = {
             "containment": m["containment"] >= targets["containment_min"],
