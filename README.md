@@ -1,10 +1,16 @@
 # agent-deployment-engagement-kit
 
-**A customer-facing AI agent taken from discovery to a sponsor's widen decision in 12 weeks: the engagement playbook, a bilingual (Italian / English) reference agent with a strict escalation policy, an offline gate that fails the build if a single must-escalate message is answered, pilot metrics for the whole service, and an agent that writes the weekly steering note for the sponsor.**
+[![checks](https://github.com/flam7791/agent-deployment-engagement-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/flam7791/agent-deployment-engagement-kit/actions/workflows/checks.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-## The problem
+**A customer-facing AI agent, from first workshop to go or no-go in 12 weeks.**
 
-Most agent deployments fail in the gaps around the model: nobody agreed in advance what success looks like, the evaluation set was written after the build, sensitive conversations slip through to the bot, and the human queue behind the bot is not staffed. This kit fixes those gaps first. The escalation policy, the evaluation set and the widen rule exist before any model is chosen, and the pilot measures the service end to end, including how long customers wait once the agent hands them to a person.
+**The problem.** Most agent projects fail around the model: nobody agreed what success looks like, sensitive messages reach the bot, and the people behind the bot are too few.
+
+![Week 9 of the pilot: safety targets met, waiting time missed, so the rule says hold](docs/img/result.png)
+
+**The result.** The escalation policy, the test set and the decision rule exist before a model is chosen. In the example the agent passes every safety test and the rule still says hold, because customers wait 14 minutes for a person.
+
+> Independent project. Every organisation in it is fictional and all data is synthetic.
 
 ## What it does
 
@@ -88,6 +94,4 @@ More in [docs/design-decisions.md](docs/design-decisions.md).
 
 ## Author
 
-Built by Flavio ([@flam7791](https://github.com/flam7791)), who leads AI adoption and governance in large organisations, deploys agents from prototype to enterprise use, works natively in Italian, English and Spanish, and builds AI automation for SMEs.
-
-MIT licence.
+Built by Flavio ([@flam7791](https://github.com/flam7791)). MIT licence.
